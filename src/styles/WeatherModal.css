@@ -1,0 +1,333 @@
+/**
+ * Weather Modal Styles
+ */
+
+/* CSS Variables for theming */
+.weather-modal {
+  --primary-color: #2563eb;
+  --secondary-color: #3b82f6;
+  --background-color: #ffffff;
+  --surface-color: #f9fafb;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark theme */
+.weather-modal.theme-dark {
+  --background-color: #1f2937;
+  --surface-color: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --border-color: #4b5563;
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Modal backdrop */
+.weather-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal container */
+.weather-modal {
+  background-color: var(--background-color);
+  border-radius: 16px;
+  max-width: 750px;
+  width: 95%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+  color: var(--text-primary);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Modal header */
+.weather-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.weather-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.weather-modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-refresh-btn,
+.modal-close-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--text-primary);
+}
+
+.modal-refresh-btn:hover:not(:disabled),
+.modal-close-btn:hover {
+  background-color: var(--surface-color);
+  transform: scale(1.05);
+}
+
+.modal-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modal-refresh-btn:hover:not(:disabled) {
+  transform: rotate(180deg);
+}
+
+/* Modal content */
+.weather-modal-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+.weather-modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.weather-modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.weather-modal-content::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 4px;
+}
+
+/* Weather Alerts in Modal */
+.weather-modal .weather-alerts {
+  margin-bottom: 24px;
+}
+
+.weather-modal .alerts-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.weather-modal .alert {
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border-left: 4px solid;
+}
+
+.weather-modal .alert-extreme {
+  background-color: #fef2f2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+.weather-modal .alert-severe {
+  background-color: #fff7ed;
+  border-color: #ea580c;
+  color: #9a3412;
+}
+
+.weather-modal .alert-moderate {
+  background-color: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.weather-modal .alert-minor {
+  background-color: #eff6ff;
+  border-color: #3b82f6;
+  color: #1e3a8a;
+}
+
+.weather-modal .alert-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.weather-modal .alert-description {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.weather-modal .alert-time {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.weather-modal .alert-centroid {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.weather-modal .centroid-button {
+  background-color: rgba(59, 130, 246, 0.1);
+  border: 1px solid #3b82f6;
+  color: #1e40af;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.weather-modal .centroid-button:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+  transform: translateY(-1px);
+}
+
+.weather-modal .centroid-button:active {
+  transform: translateY(0);
+}
+
+.weather-modal .centroid-coords {
+  font-size: 12px;
+  opacity: 0.7;
+  font-family: monospace;
+}
+
+/* Dark theme alert adjustments */
+.weather-modal.theme-dark .alert-extreme {
+  background-color: #7f1d1d;
+  border-color: #dc2626;
+  color: #fecaca;
+}
+
+.weather-modal.theme-dark .alert-severe {
+  background-color: #7c2d12;
+  border-color: #ea580c;
+  color: #fed7aa;
+}
+
+.weather-modal.theme-dark .alert-moderate {
+  background-color: #78350f;
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.weather-modal.theme-dark .alert-minor {
+  background-color: #1e3a8a;
+  border-color: #3b82f6;
+  color: #dbeafe;
+}
+
+.weather-modal.theme-dark .centroid-button {
+  background-color: rgba(59, 130, 246, 0.2);
+  border-color: #60a5fa;
+  color: #93c5fd;
+}
+
+.weather-modal.theme-dark .centroid-button:hover {
+  background-color: rgba(59, 130, 246, 0.3);
+}
+
+/* Modal footer */
+.modal-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.modal-footer .powered-by,
+.modal-footer .last-updated {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 4px 0;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .weather-modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .weather-modal {
+    max-height: 95vh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    animation: slideUpMobile 0.3s ease;
+  }
+
+  @keyframes slideUpMobile {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .weather-modal-content {
+    padding: 16px;
+  }
+
+  .weather-modal-header {
+    padding: 16px;
+  }
+}
+

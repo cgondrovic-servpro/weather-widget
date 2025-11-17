@@ -1,0 +1,222 @@
+/**
+ * Example App Styles
+ */
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 24px;
+}
+
+.app-header {
+  text-align: center;
+  color: white;
+  margin-bottom: 32px;
+}
+
+.app-header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.app-header p {
+  font-size: 16px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.app-main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-info {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  margin-top: 32px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.app-info h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 32px 0 16px 0;
+  color: #1f2937;
+}
+
+.app-info h2:first-child {
+  margin-top: 0;
+}
+
+.app-info ul,
+.app-info ol {
+  line-height: 1.8;
+  color: #4b5563;
+}
+
+.app-info ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.app-info ul li::before {
+  content: "→ ";
+  color: #667eea;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.app-info ol ul {
+  margin-top: 8px;
+}
+
+.app-info a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.app-info a:hover {
+  text-decoration: underline;
+}
+
+.app-info p {
+  line-height: 1.8;
+  color: #4b5563;
+}
+
+.app-footer {
+  text-align: center;
+  color: white;
+  margin-top: 48px;
+  padding: 24px;
+  opacity: 0.8;
+}
+
+.app-footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Widget selector */
+.widget-selector {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.selector-btn {
+  flex: 1;
+  padding: 12px 24px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.selector-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.selector-btn.active {
+  background: white;
+  color: #667eea;
+  border-color: white;
+}
+
+/* Configuration Warning */
+.config-warning {
+  background: white;
+  border-radius: 16px;
+  padding: 48px;
+  margin: 0 auto;
+  max-width: 600px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.config-warning h2 {
+  color: #dc2626;
+  font-size: 28px;
+  margin: 0 0 16px 0;
+}
+
+.config-warning p {
+  color: #4b5563;
+  line-height: 1.8;
+  margin: 16px 0;
+}
+
+.config-warning ol {
+  color: #4b5563;
+  line-height: 2;
+  margin: 24px 0;
+  padding-left: 24px;
+}
+
+.config-warning ol li {
+  margin: 8px 0;
+}
+
+.config-warning code {
+  background: #f3f4f6;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  color: #dc2626;
+}
+
+.config-warning a {
+  display: inline-block;
+  background: #667eea;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.config-warning a:hover {
+  background: #5568d3;
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 16px;
+  }
+
+  .app-header h1 {
+    font-size: 28px;
+  }
+
+  .app-header p {
+    font-size: 14px;
+  }
+
+  .app-info {
+    padding: 24px;
+  }
+
+  .app-info h2 {
+    font-size: 20px;
+  }
+}
+
